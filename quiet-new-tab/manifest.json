@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Quiet New Tab",
-  "version": "1.6",
+  "version": "1.7",
   "description": "A dark, cinematic new tab page driven by one command bar.",
   "permissions": ["search", "topSites", "favicon"],
   "chrome_url_overrides": { "newtab": "newtab.html" }

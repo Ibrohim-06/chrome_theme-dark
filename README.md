@@ -57,7 +57,7 @@ Download the new version over the old folder, then click the reload arrow on **Q
 There is no tracking and no server. Your apps and settings stay in your browser. Chrome will list these permissions:
 
 - **Most visited sites:** suggests sites in the command bar
-- **Site icons:** shows icons for your apps
+- **Site icons:** shows icons for your apps. If Chrome has no saved icon for one, the page loads it from that site
 - **Search:** sends what you search for to your default search engine
 
 ## Note

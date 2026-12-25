@@ -204,6 +204,26 @@ function appAddress(text) {
   if (/^(javascript|data|file|blob):/i.test(text)) return null;
   return address(text) || (/^[a-z][\w+.-]*:\/\/\S*$/i.test(text) && !/^https?:/i.test(text) ? text : null);
 }
+// Chrome's saved icon as text we can compare, or null if there is none.
+const savedIcon = async (page) => {
+  try {
+    const reply = await fetch(`/_favicon/?pageUrl=${encodeURIComponent(page)}&size=64`);
+    if (!reply.ok) return null;
+    return `data:image/png;base64,${btoa(String.fromCharCode(...new Uint8Array(await reply.arrayBuffer())))}`;
+  } catch { return null; }
+};
+const globe = savedIcon('https://no-such-site.invalid/'); // what Chrome returns for sites it doesn't know
+
+// Chrome's saved icon, else the site's own favicon, else the first letter that is already there.
+async function loadIcon(box, url) {
+  const saved = await savedIcon(url);
+  const img = Object.assign(new Image(), { alt: '', referrerPolicy: 'no-referrer' });
+  img.src = saved && saved !== await globe ? saved : new URL('/favicon.ico', url).href;
+  try {
+    await img.decode();
+    box.replaceChildren(img);
+  } catch { /* keep the letter */ }
+}
 function drawApps() {
   const add = document.createElement('button');
   add.append(Object.assign(document.createElement('i'), { textContent: '+' }), Object.assign(document.createElement('b'), { textContent: 'Add app' }));
@@ -211,8 +231,8 @@ function drawApps() {
   $('#apps').replaceChildren(...apps.map(({ name, url }, i) => {
     const a = Object.assign(document.createElement('a'), { href: url, title: `${name} (right-click to edit)` });
     const icon = document.createElement('i');
-    if (/^https?:/.test(url)) icon.append(Object.assign(new Image(), { alt: '', src: `/_favicon/?pageUrl=${encodeURIComponent(url)}&size=64` }));
-    else icon.textContent = name[0].toUpperCase();
+    icon.textContent = name[0].toUpperCase();
+    if (/^https?:/.test(url)) loadIcon(icon, url);
     a.append(icon, Object.assign(document.createElement('b'), { textContent: name }));
     a.addEventListener('contextmenu', (e) => { e.preventDefault(); edit(i); });
     return a;
