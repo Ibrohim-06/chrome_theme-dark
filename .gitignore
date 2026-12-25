@@ -1,0 +1,9 @@
+# This folder also holds other projects, so only the Quiet theme is tracked.
+/*
+!/.gitignore
+!/README.md
+!/screenshot.jpg
+!/quiet-theme/
+!/quiet-new-tab/
+.DS_Store
+Cached Theme.pak

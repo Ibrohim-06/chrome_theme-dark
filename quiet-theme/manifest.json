@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Quiet",
+  "version": "1.1",
+  "description": "Midnight black and graphite, with nothing asking for attention.",
+  "theme": {
+    "images": {
+      "theme_ntp_background": { "100": "images/ridge.jpg", "200": "images/ridge@2x.jpg" }
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    },
+    "colors": {
+      "frame": [8, 8, 8],
+      "frame_inactive": [18, 18, 18],
+      "background_tab": [18, 18, 18],
+      "background_tab_inactive": [18, 18, 18],
+      "tab_background_text": [142, 142, 147],
+      "tab_background_text_inactive": [142, 142, 147],
+      "toolbar": [28, 28, 30],
+      "tab_text": [245, 245, 247],
+      "toolbar_text": [245, 245, 247],
+      "bookmark_text": [199, 199, 204],
+      "toolbar_button_icon": [174, 174, 178],
+      "omnibox_background": [8, 8, 8],
+      "omnibox_text": [245, 245, 247],
+      "ntp_background": [8, 8, 8],
+      "ntp_text": [245, 245, 247],
+      "ntp_link": [108, 142, 191]
+    }
+  }
+}
